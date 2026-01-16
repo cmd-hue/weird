@@ -19,6 +19,7 @@
         }
         h1 {
             color: #333;
+            font-family: 'Ubuntu', Roboto, Arial, sans-serif;
         }
         p {
             color: #666;
@@ -34,5 +35,22 @@
 <script>
     console.log("WARNING: You have opened the developer console. Be cautious of any scripts you run here.");
 </script>
-
+<script>
+    fetch("https://status.cafe/users/demondays/status.json")
+  .then( r => r.json() )
+  .then( r => {
+    var wii = r.status;
+  })
+  setInterval( () => {
+    document.title = wii;
+  }, 10000);
+</script>
+<script>
+fetch("https://status.cafe/users/demondays/status.json")
+  .then( r => r.json() )
+  .then( r => {
+    var s = r.status;
+    console.log("Current status:", s);
+  })
+    </script>
 </html>
